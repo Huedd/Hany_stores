@@ -3,14 +3,216 @@
 <html>
 <head>
     <title>Register Employee</title>
+    <style>
+        :root {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #0f172a;
+            background: #eff6ff;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.64), rgba(15, 23, 42, 0.64)),
+                        url('https://images.unsplash.com/photo-1515165562835-c92f4c4e78b8?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        .card {
+            width: min(740px, 100%);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            border-radius: 32px;
+            box-shadow: 0 32px 90px rgba(15, 23, 42, 0.22);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 0;
+        }
+        .visual-panel {
+            display: none;
+            background: linear-gradient(180deg, #3347d7, #2a3ea2);
+            color: white;
+            padding: 40px 32px;
+            justify-content: center;
+            align-items: center;
+        }
+        .visual-panel h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #93c5fd;
+        }
+        .visual-panel p {
+            margin: 22px 0 0;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #dbeafe;
+            max-width: 280px;
+        }
+        .content {
+            padding: 42px 42px 40px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            margin-bottom: 24px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        h2 {
+            margin: 0;
+            font-size: clamp(2rem, 2.5vw, 2.75rem);
+            line-height: 1.05;
+        }
+        p {
+            margin: 18px 0 28px;
+            color: #475569;
+            line-height: 1.75;
+            max-width: 520px;
+        }
+        form {
+            display: grid;
+            gap: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: #0f172a;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+        input:hover, select:hover {
+            background: #ffffff;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3347d7;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+            transform: translateY(-1px);
+            background: #ffffff;
+        }
+        .field-wrapper {
+            display: grid;
+            gap: 10px;
+        }
+        .helper-text {
+            color: #64748b;
+            font-size: 0.92rem;
+        }
+        .field-error {
+            color: #dc2626;
+            font-size: 0.95rem;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-width: 180px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 999px;
+            background: #3347d7;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .button:hover {
+            background: #243dc9;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(51, 71, 215, 0.18);
+        }
+        .link-back {
+            color: #3347d7;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .link-back:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 960px) {
+            .card {
+                grid-template-columns: 1fr;
+            }
+            .visual-panel {
+                display: none;
+            }
+        }
+        @media (max-width: 640px) {
+            .content {
+                padding: 28px 24px 26px;
+            }
+            .badge {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h2>Register New Employee</h2>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Register</button>
-    </form>
-    <p><a href="{% url 'employee_list' %}">Back to List</a></p>
+    <div class="card">
+        <div class="visual-panel">
+            <div>
+                <h3>Employee Portal</h3>
+                <p>Fast, friendly and secure employee registration designed for supermarket managers. Add staff details with confidence and keep your directory organized.</p>
+            </div>
+        </div>
+        <div class="content">
+            <span class="badge">New Employee</span>
+            <h2>Register New Employee</h2>
+            <p>Enter the employee’s information and save it to the supermarket staff directory.</p>
+            <form method="POST">
+                {% csrf_token %}
+                {% for field in form.visible_fields %}
+                    <div class="field-wrapper">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="helper-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <button class="button" type="submit">Register Employee</button>
+                    <a class="link-back" href="{% url 'employee_list' %}">Back to Employee List</a>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

@@ -3,10 +3,266 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Employee List</title>
+    <title>Employee Directory</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #eef2f7;
+            color: #1f2937;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f5f8ff 0%, #eef2f7 100%);
+        }
+        .page-shell {
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 48px;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+        .brand {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #3347d7;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .nav-link.primary {
+            background: #3347d7;
+            color: white;
+        }
+        .nav-link.secondary {
+            color: #3347d7;
+            background: rgba(51, 71, 215, 0.08);
+        }
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+        .hero {
+            padding: 32px 36px;
+            display: grid;
+            gap: 18px;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2rem, 2.5vw, 3rem);
+            line-height: 1.05;
+        }
+        .hero p {
+            margin: 0;
+            max-width: 720px;
+            color: #475569;
+        }
+        .toolbar {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 36px 24px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .toolbar .status {
+            color: #64748b;
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #3347d7;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .cta-button:hover {
+            background: #243dc9;
+            transform: translateY(-1px);
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0;
+        }
+        thead {
+            background: #f8fafc;
+        }
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th {
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        tbody tr {
+            background: white;
+        }
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        tbody tr:hover {
+            background: #eef2ff;
+        }
+        td {
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        .empty-state {
+            padding: 60px 36px;
+            color: #475569;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .empty-state strong {
+            color: #0f172a;
+        }
+        @media (max-width: 860px) {
+            .nav,
+            .hero,
+            .toolbar {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+            th, td {
+                padding: 14px 12px;
+            }
+        }
+        @media (max-width: 720px) {
+            .nav,
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .cta-button {
+                width: 100%;
+            }
+            th, td {
+                font-size: 0.88rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>List of Employees</h1>
-    <p>This is a placeholder for now. We'll populate it soon.</p>
+    <div class="page-shell">
+        <div class="nav">
+            <div class="brand">Supermarket EMS</div>
+            <div class="nav-links">
+                {% if request.user.is_authenticated %}
+                    <span class="nav-link secondary">Signed in as {{ request.user.username }}</span>
+                    <a class="nav-link secondary" href="{% url 'user_logout' %}">Log Out</a>
+                {% else %}
+                    <a class="nav-link secondary" href="{% url 'user_login' %}">Log In</a>
+                    <a class="nav-link primary" href="{% url 'user_register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card">
+            <section class="hero">
+                <div>
+                    <p style="margin:0;font-size:.9rem;font-weight:600;color:#3347d7;letter-spacing:.08em;text-transform:uppercase;">Employee Management</p>
+                    <h1>Track your team with a clean employee directory</h1>
+                    <p>Review current staff, quickly add new employees, and keep your directory updated in one simple dashboard.</p>
+                </div>
+            </section>
+            <div class="toolbar">
+                <div>
+                    <p class="status" style="margin: 0;">Total employees: {{ employees.count }}</p>
+                </div>
+                <div style="display:flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                    <a class="cta-button" href="{% url 'employee_credentials' %}">View Credentials</a>
+                    <a class="cta-button" href="{% url 'register_employee' %}">Register Employee</a>
+                </div>
+            </div>
+
+            {% if employees.exists %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Position</th>
+                            <th>Department</th>
+                            <th>Salary</th>
+                            <th>Date Hired</th>
+                            <th>Date Paid</th>
+                            <th>Payment Status</th>
+                            <th>Last Check In</th>
+                            <th>Last Check Out</th>
+                            {% if request.user.is_staff %}
+                                <th>Actions</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                            <tr>
+                                <td>{{ employee.name }}</td>
+                                <td>{% if employee.user %}{{ employee.user.username }}{% else %}unassigned{% endif %}</td>
+                                <td>{{ employee.position }}</td>
+                                <td>{{ employee.department }}</td>
+                                <td>${{ employee.salary }}</td>
+                                <td>{{ employee.date_hired }}</td>
+                                <td>{{ employee.date_paid|default:'N/A' }}</td>
+                                <td>{{ employee.payment_status }}</td>
+                                <td>{{ employee.last_check_in|date:'Y-m-d H:i'|default:'N/A' }}</td>
+                                <td>{{ employee.last_check_out|date:'Y-m-d H:i'|default:'N/A' }}</td>
+                                {% if request.user.is_staff %}
+                                    <td>
+                                        <form method="post" action="{% url 'delete_employee' employee.pk %}" style="display:inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="nav-link secondary" style="padding: 8px 12px; border-radius: 999px; font-weight: 600;" onclick="return confirm('Are you sure you want to deregister this employee?');">Deregister</button>
+                                        </form>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <p><strong>No employees yet.</strong> Use the register button above to add the first team member.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 </body>
 </html>

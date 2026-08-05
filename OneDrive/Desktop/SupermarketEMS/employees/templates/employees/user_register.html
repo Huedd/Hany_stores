@@ -1,0 +1,125 @@
+<!-- employees/templates/employees/user_register.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <style>
+        :root {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f6f8fb;
+            color: #0f172a;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #f6f8fb 0%, #e5ecf7 100%);
+        }
+        .card {
+            width: min(540px, calc(100% - 32px));
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 22px 56px rgba(15, 23, 42, 0.14);
+            padding: 40px 36px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+        }
+        p {
+            margin: 0 0 26px;
+            color: #475569;
+            line-height: 1.7;
+        }
+        form {
+            display: grid;
+            gap: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 999px;
+            background: #3347d7;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .button:hover {
+            background: #243dc9;
+            transform: translateY(-1px);
+        }
+        .field-wrapper {
+            display: grid;
+            gap: 8px;
+        }
+        .links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .links a {
+            color: #3347d7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .errors {
+            color: #dc2626;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Create an Account</h1>
+        <p>Sign up now to manage your employee directory and save your changes.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form.visible_fields %}
+                <div class="field-wrapper">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="errors">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="button" type="submit">Create Account</button>
+        </form>
+        <div class="links">
+            <span>Already have an account?</span>
+            <a href="{% url 'user_login' %}">Sign In</a>
+        </div>
+    </div>
+</body>
+</html>

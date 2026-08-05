@@ -1,0 +1,144 @@
+<!-- employees/templates/employees/homepage.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supermarket EMS</title>
+    <style>
+        :root {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #0f172a;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            background: linear-gradient(180deg, rgba(13, 42, 84, 0.72), rgba(5, 19, 41, 0.92)),
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px 0;
+        }
+        .header-brand {
+            font-size: 0.95rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.92);
+            font-weight: 700;
+        }
+        .header-actions {
+            min-height: 32px;
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px 40px;
+        }
+        .hero-inner {
+            max-width: 960px;
+            text-align: center;
+        }
+        .hero-inner h1 {
+            margin: 0;
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+        .hero-inner p {
+            margin: 24px auto 0;
+            max-width: 720px;
+            font-size: 1.1rem;
+            line-height: 1.75;
+            color: #e2e8f0;
+        }
+        .buttons {
+            margin-top: 34px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .button {
+            padding: 16px 28px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .button.primary {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .button.secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        footer {
+            padding: 18px 24px;
+            background: rgba(7, 24, 52, 0.72);
+            color: #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        footer a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 760px) {
+            .hero {
+                padding: 64px 16px;
+            }
+            .hero-inner h1 {
+                font-size: clamp(2.5rem, 9vw, 3.5rem);
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-brand">Supermarket EMS</div>
+        <div class="header-actions"></div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <p style="margin:0;text-transform:uppercase;letter-spacing:0.25em;color:#cbd5e1;font-weight:700;font-size:.85rem;">Supermarket EMS</p>
+            <h1>Smart employee management for growing supermarkets</h1>
+            <div class="buttons">
+                <a class="button primary" href="{% url 'user_login' %}">Login</a>
+                <a class="button secondary" href="{% url 'user_register' %}">Register</a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <span>Empower your supermarket staff management with speed and clarity.</span>
+    </footer>
+</body>
+</html>
